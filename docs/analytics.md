@@ -146,7 +146,7 @@ individual swims only).
 - **stroke** is Danish: `Fri` (free), `Ryg` (back), `Bryst` (breast), `Fly`,
   `IM` / `HM` (individual/team medley).
 - **course**: `LCM` (50 m) / `SCM` (25 m). **gender**: `M` / `F`.
-- **phase** (derived from race `type`): `heats`, `final`, `timed_final`.
+- **phase** (derived from race `type`): `heats`, `final`, `timed_final`, `swim_off` (a tie-break for the last final place — excluded from podiums, medals and junior rankings).
 - **category**: meet qualifier — `DM-L`, `DMJ-L`, `DO`, … (the championship key).
 
 ## Notes

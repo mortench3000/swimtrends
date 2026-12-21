@@ -143,7 +143,7 @@ npx aws-cdk@2.1133.0 deploy SwimtrendsIngestionStack \
 - **points** = `trunc(1000 · (basetime/swimtime)³)`. `points` uses the meet's own
   season base times; `points_fixed` uses a frozen reference season (2026) for
   cross-era comparison. Para / DQ / timeless swims are not scored.
-- **phase** (from race type): `Heats→heats`, `Final→final`, else `timed_final`.
+- **phase** (from race type): `Heats→heats`, `Final→final`, `Swim-off→swim_off` (a tie-break: neither a medal race nor a qualifying swim), else `timed_final`.
 - **para**: a `Timed final` ('Direkte finale') that duplicates an event also run
   as Heats/Final in the same meet → `class='para'`; else `open`. Override with
   `swimtrends class set`.
