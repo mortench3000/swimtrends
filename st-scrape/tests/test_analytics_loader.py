@@ -43,6 +43,19 @@ def test_results_derives_age_and_phase():
     assert phase == "heats"
 
 
+def test_swim_off_is_its_own_phase_not_a_final():
+    # A swim-off breaks a tie for the last final place; treated as a
+    # timed_final it put its two swimmers on the podium (meet 10340, M 200 Bryst).
+    con = _con(obt=[
+        dict(result_id=f"r-{t}", swimmer_id="s1", rank=1, relay_count=1, type=t,
+             season=2024, birth_year=2008)
+        for t in ("Heats", "Final", "Timed final", "Swim-off")
+    ])
+    phases = dict(con.execute("SELECT type, phase FROM results").fetchall())
+    assert phases == {"Heats": "heats", "Final": "final",
+                      "Timed final": "timed_final", "Swim-off": "swim_off"}
+
+
 def test_assemble_sql_includes_s3_source_binding():
     sql = loader.assemble_sql()
     assert "read_parquet('s3://swimtrends-meet-data/curated/obt_result/" in sql

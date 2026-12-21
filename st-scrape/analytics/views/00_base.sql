@@ -14,6 +14,9 @@ SELECT
     CASE o.type
         WHEN 'Heats' THEN 'heats'
         WHEN 'Final' THEN 'final'
+        -- A tie-break for the last final place: not a medal race, and not a
+        -- qualifying swim (the swimmers already have a heat time).
+        WHEN 'Swim-off' THEN 'swim_off'
         ELSE 'timed_final'
     END                     AS phase,
     concat_ws(' ', o.gender, o.distance || 'm', o.stroke, '(' || o.course || ')') AS event
